@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BriefReady — Project Brief Generator</title>
+<style>
+:root{--ink:#172033;--muted:#65718a;--line:#e4e9f1;--bg:#f5f7fb;--blue:#3659d9;--blue2:#eaf0ff;--green:#147a52;--greenbg:#e9f8f0;--amber:#98600b;--amberbg:#fff5df;--red:#a23c43;--redbg:#fff0f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;font-size:23px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}.tagline{font-size:12px;color:var(--muted)}
+main{max-width:1120px;margin:28px auto;padding:0 20px 60px}.hero{margin-bottom:20px}.hero h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-1px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns: .9fr 1.1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px #24365b08}
+.card h2{font-size:17px;margin:0 0 12px}.label{display:block;font-size:13px;font-weight:700;margin:12px 0 7px}
+textarea,input{width:100%;border:1px solid #d9e0eb;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:#fff;outline:none}
+textarea:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3659d91c}
+textarea{resize:vertical;min-height:130px}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button:hover{filter:brightness(.97)}
+.small{font-size:12px;color:var(--muted)}.error{color:var(--red);font-size:13px;margin-top:8px}
+.results{display:none;gap:14px}.results.show{display:grid}.full{grid-column:1/-1}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.pill{font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px}.confirmed{background:var(--greenbg);color:var(--green)}.unclear{background:var(--amberbg);color:var(--amber)}.missing{background:var(--redbg);color:var(--red)}
+.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:10px;padding:11px;display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start}.item input{width:auto;margin-top:4px}.item p{margin:0;font-size:13px}.quote{border-left:3px solid var(--blue);padding:8px 12px;background:#f8faff;border-radius:0 8px 8px 0;white-space:pre-wrap;font-size:13px}
+.field{margin:10px 0}.field label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}.field textarea{min-height:90px}.checkrow{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 0}.checkrow input{width:auto;margin-top:4px}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero h1{font-size:26px}.results{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">📋</div><div><div class="brand">BriefReady</div><div class="tagline">Clear requests. Better projects.</div></div></header>
+<main>
+<section class="hero"><h1>Turn vague requests into clear project briefs.</h1><p>Separate what the client actually said from what still needs an answer. No silent assumptions.</p></section>
+<div class="layout">
+<section class="card">
+<h2>01 · Client request</h2>
+<p class="small">Paste one project request from a chat or email. The original wording is preserved in the review.</p>
+<label class="label" for="request">Original project request</label>
+<textarea id="request" placeholder="Example: Build a modern website quickly for my clothing business. I need a homepage, product page and contact page. I will provide product photos."></textarea>
+<div class="btnrow"><button id="example">Try example</button><button id="clear">Clear</button><button class="primary" id="generate">Generate draft brief →</button></div>
+<div id="error" class="error" role="alert"></div>
+<p class="small">Privacy: this demo processes text locally in your browser. It does not send the request to a server.</p>
+</section>
+<section class="card" id="empty-state"><h2>What BriefReady checks</h2>
+<div class="list">
+<div class="item"><span>🟢</span><p><b>Confirmed</b><br>Explicit pages, features, dates, constraints and responsibilities, with source phrases.</p></div>
+<div class="item"><span>🟠</span><p><b>Unclear</b><br>Vague wording such as “modern”, “simple” or “ASAP”, quoted from the request.</p></div>
+<div class="item"><span>🔴</span><p><b>Missing</b><br>Important scope decisions the client has not supplied.</p></div>
+<div class="item"><span>☑️</span><p><b>Actionable output</b><br>A draft brief, checklist and prioritised questions that can be edited and copied.</p></div>
+</div></section>
+<section class="results full" id="results">
+<div class="card full"><div class="sectionhead"><h2>02 · Original request</h2><span class="pill confirmed">Verbatim source</span></div><div class="quote" id="originalQuote"></div></div>
+<div class="card"><div class="sectionhead"><h2>Confirmed requirements</h2><span class="pill confirmed">Confirmed</span></div><p class="small">Only explicit details. Each item includes the supporting phrase.</p><div id="confirmedList" class="list"></div><div class="field"><label for="confirmedEdit">Editable confirmed notes</label><textarea id="confirmedEdit"></textarea></div></div>
+<div class="card"><div class="sectionhead"><h2>Unclear wording</h2><span class="pill unclear">Unclear</span></div><p class="small">Vague phrases are quoted and paired with a clarification prompt.</p><div id="unclearList" class="list"></div><div class="field"><label for="unclearEdit">Editable unclear notes</label><textarea id="unclearEdit"></textarea></div></div>
+<div class="card"><div class="sectionhead"><h2>Missing decisions</h2><span class="pill missing">Missing</span></div><p class="small">Not stated in the request; do not treat these as agreed requirements.</p><div id="missingList" class="list"></div><div class="field"><label for="missingEdit">Editable missing decisions</label><textarea id="missingEdit"></textarea></div></div>
+<div class="card"><h2>03 · Deliverables checklist</h2><p class="small">Checklist is based on confirmed scope only. Unresolved items remain “To be confirmed”.</p><div id="deliverables" class="list"></div><div class="btnrow"><input id="newDeliverable" placeholder="Add a confirmed deliverable" style="flex:1;min-width:160px"><button id="addDeliverable">Add item</button></div></div>
+<div class="card"><h2>04 · Questions for the client</h2><p class="small">Prioritised questions to settle scope before work begins.</p><textarea id="questions"></textarea></div>
+<div class="card full"><h2>05 · Editable final brief</h2><textarea id="finalBrief" style="min-height:300px"></textarea><div class="btnrow"><button class="primary" id="copy">Copy final brief</button><button id="download">Download .txt</button><button id="rebuild">Refresh from edited sections</button></div><p id="status" class="small" aria-live="polite"></p></div>
+</section>
+</div></main><footer>BriefReady · Draft only — client confirmation is required before scope approval.</footer>
+<script src="app.js"></script>
+</body></html>

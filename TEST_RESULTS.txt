@@ -1,0 +1,19 @@
+Automated smoke test result
+14/14 checks passed
+
+{
+  "originalPreserved": true,
+  "confirmedPages": true,
+  "featurePayment": true,
+  "featureContact": true,
+  "constraintResponsive": true,
+  "responsibility": true,
+  "unclearModern": true,
+  "unclearQuickly": true,
+  "missingRevisions": true,
+  "checklistCreated": true,
+  "questionsCreated": true,
+  "finalBriefCreated": true,
+  "editsFlowIntoFinalBrief": true,
+  "userCanAddDeliverable": true
+}
